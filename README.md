@@ -1398,6 +1398,10 @@ so on its own.** It defaults to `pkgxdev/pantry` because the resolver still
 reads it with our own recipes merged over the top (`artifact/zpkg.go:68`).
 `ZPKG_DIST` now defaults to our own `ghcr.io/go-zpkg/packages`.
 
+`ZPKG_RECIPES` and `ZPKG_RECIPES_OVERLAY` also accept an **absolute directory
+path** (`/pantry/projects`, `/overlay/projects`), read from disk with no
+network (artifact v0.105.0); `file://` is not accepted.
+
 Both end the same way and in this order: recipes **written** from each
 project's own build files — not converted, because that corpus carries no
 licence to convert (go-zpkg/packages#431) — then **built** into
