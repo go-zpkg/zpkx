@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       # ⛔ NO `set -o pipefail` and no bare exit status: govulncheck exits
       # non-zero over findings it has decided are NOT called, and zero over
       # some it has, which is the whole reason vulngate exists. The emptiness
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       # gofmt, which this lane did not check and its sibling in go-zpkg/bk
       # does. Measured 2026-10-11: go-zpkg/bk#331 went red on gofmt alone,
       # after a local check that ran the tests and the coverage profile and
@@ -101,7 +101,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       # The catalogue is fetched here, by the test, and that is the only
       # step of it that touches the network: everything judged afterwards
       # runs with none.
@@ -141,7 +141,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       # A CGO_ENABLED=0 build must be fully static on every 64-bit target,
       # so pkgx can ship on a `FROM scratch` image (or, on windows, a lone .exe).
       - env:
@@ -170,7 +170,7 @@ jobs:
           path: zpkx
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
 
       - name: Build zpkx.exe (native windows/amd64)
         working-directory: zpkx
@@ -303,7 +303,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       # ⛔ `qemu-user-static` is a VIRTUAL package on Ubuntu 26.04, which
       # `ubuntu-latest` became on 2026-10-19, and apt refuses to choose between its
       # two providers:
@@ -383,7 +383,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
-        with: { go-version: '1.27.4' }
+        with: { go-version: '1.27.5' }
       - name: cross-compile the test binaries
         run: .github/scripts/bsd-tests.sh build freebsd
       # Pinned by commit, not by tag: a tag can be moved onto code we never read.
@@ -399,7 +399,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
-        with: { go-version: '1.27.4' }
+        with: { go-version: '1.27.5' }
       - name: cross-compile the test binaries
         run: .github/scripts/bsd-tests.sh build netbsd
       - uses: vmactions/netbsd-vm@7f23a491dcc69c34195721ab67934917707f84c7
@@ -417,7 +417,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
-        with: { go-version: '1.27.4' }
+        with: { go-version: '1.27.5' }
       - name: cross-compile the test binaries
         run: .github/scripts/bsd-tests.sh build openbsd
       - uses: vmactions/openbsd-vm@86cdc08415d9d0865267e686561e276c52d62530
